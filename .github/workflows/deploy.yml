@@ -10,8 +10,8 @@ jobs:
   check-html:
     runs-on: ubuntu-latest
   steps:
-    - uses: actions/checkout@v4
-    - name: Check index.html exists and has h1 tag
+      - uses: actions/checkout@v4
+      - name: Check index.html exists and has h1 tag
       run: |
         test -f index.html
         grep -q "<h1>" index.html
