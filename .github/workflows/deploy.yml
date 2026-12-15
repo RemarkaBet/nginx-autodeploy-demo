@@ -10,18 +10,20 @@ permissions:
   id-token: write
 
 jobs:
-  check-html:
+  test-docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check index.html exists and has h1 tag
+      - name: Build Docker image
+        run: docker build -t my-nginx-site .
+      - name: Run container and test HTTP response
         run: |
-          test -f index.html
-          grep -q "<h1>" index.html
-          echo "HTML check passed!"
+          docker run -d -p 8080:80 --name test-web my-nginx-site
+          sleep 2
+          curl -f http://localhost:8080
 
   deploy:
-    needs: check-html
+    needs: test-docker
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
